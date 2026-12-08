@@ -16,7 +16,7 @@ class MarkingConfig:
     block_size: int = 100                # policy=packets：每批包数
     block_period_us: float = 1_000_000.0  # policy=timer：每批时长
     double_mark_every: int | None = None  # 每批内每隔 N 个包置 D=1（draft §6.2 双重标记；None=关闭）
-    single_mark_delay: bool = True        #录每批首包时间戳（draft §6.2 单标记时延） 记
+    single_mark_delay: bool = True        # 记录每批首包时间戳（draft §6.2 单标记时延）
 
 
 @dataclass
@@ -140,7 +140,7 @@ class EncapsulatingNode(_Node):
 
         trace_type = 0
         if self.mode == "hybrid" and self.rng.random() < self.trace.sample_rate:
-            trace_type = self.thybrid：仅race.trace_type  # 子集报文请求跟踪数据（draft §6）
+            trace_type = self.trace.trace_type  # hybrid：仅子集报文请求跟踪数据（draft §6）
 
         opt = self._base_option(st, trace_type, with_mpn=True)
         opt.l = bool(st.color)
